@@ -1,0 +1,7 @@
+#!/usr/bin/with-contenv sh
+
+CRON_SCHEDULE="${CRON_SCHEDULE:-0 3 * * *}"
+
+echo "[INFO] Configuring CRON_SCHEDULE: $CRON_SCHEDULE"
+
+echo "$CRON_SCHEDULE sh /app/backup.sh >> /var/log/wpbackup.log 2>&1" > /etc/crontabs/root

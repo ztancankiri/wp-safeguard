@@ -1,0 +1,22 @@
+services:
+  wpbackup:
+    build: ./wp-backup-image
+    container_name: wpbackup
+    environment:
+      DB_HOST: mariadb
+      DB_USER: wpuser
+      DB_PASS: yourpass
+      DB_NAME: wordpress
+      RETENTION_DAYS: 7
+      CRON_SCHEDULE: "0 3 * * *"
+      TZ: "Europe/Istanbul"
+      BACKUP_PREFIX: backup
+    volumes:
+      - wp_data:/config/wp-content:ro
+      - /opt/wp-backups:/backup
+      - /opt/wpbackup-config:/config
+    restart: always
+
+volumes:
+  wp_data:
+    external: true
